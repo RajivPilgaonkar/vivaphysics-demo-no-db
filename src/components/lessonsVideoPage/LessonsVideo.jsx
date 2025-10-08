@@ -23,10 +23,27 @@ const BOTTOM_GAP = 3;
 let compVar = {};
 let NotesComponent = <div></div>;
 
+import Note_AM_002 from '../../notes/1/dummy/AM_002.jsx';
+import Note_AM_009 from '../../notes/1/dummy/AM_009.jsx';
+import Note_RO_029 from '../../notes/1/dummy/RO_029.jsx';
+import Note_CO_019 from '../../notes/1/dummy/CO_019.jsx';
+import Note_CO_022 from '../../notes/1/dummy/CO_022.jsx';
+import Note_MO_004 from '../../notes/1/dummy/MO_004.jsx';
+
+const NOTES_MAP = {
+  'AM_002': Note_AM_002,
+  'AM_009': Note_AM_009,
+  'RO_029': Note_RO_029,
+  'CO_019': Note_CO_019,
+  'CO_022': Note_CO_022,
+  'MO_004': Note_MO_004,
+};
+
 function LessonsVideo () {
 
   const [renderToggle, setRenderToggle] = useState(false);  
   const [initDataFetched, setInitDataFetched] = useState(false);  
+  const [lessonSrNo, setLessonSrNo] = useState(1);  
 
   const _g_userGroups_id = useSelector(state => state.dbUsers.userGroups_id);
   const _g_parts_id = 1;  
@@ -52,8 +69,7 @@ function LessonsVideo () {
   // use this to write to the redux store
   const dispatch = useDispatch();
 
-  //const notes = import.meta.glob('../../lessons/1/ProjectileMotion/notes/*.jsx');
-  const notes = import.meta.glob('../../notes/**/*.jsx');
+  //const notes = import.meta.glob('../../notes/**/*.jsx');
 
   //**********************************************************/
   // This should execute only once and not on every render
@@ -117,8 +133,6 @@ function LessonsVideo () {
       _g_lessonSrNo = _g_LessonArray[0].lessonSrNo;
     }
 
-console.log('_g_lessonCode',_g_lessonCode,_g_lesson,_g_lessonSrNo);
-
     if (_g_chapterDir === 'dummy') {
       compVar.lessonPath = '../../lessons/1/dummy/'+ `${_g_lessonCode}` + '.jsx';
     } else {
@@ -152,14 +166,16 @@ console.log('_g_lessonCode',_g_lessonCode,_g_lesson,_g_lessonSrNo);
       notesPath = `../../notes/${_g_parts_id.toString()}/${_g_chapterDir}/${_g_lessonCode}.jsx`;
     }
 
-console.log('notesPath ====',notesPath.notes, 'lc', _g_lessonCode, _g_chapterDir);    
+    NotesComponent = NOTES_MAP[_g_lessonCode] || null;
 
+/*
     NotesComponent = lazy(() => {
       const importJsx = notes[notesPath]();
       return (importJsx);
       //return import(notesPath);
     });
-    
+*/
+
     //const x = await loadLessonComponent();
     //console.log('x',x);
 
@@ -177,6 +193,7 @@ console.log('notesPath ====',notesPath.notes, 'lc', _g_lessonCode, _g_chapterDir
     //const res = await dbGetLessonFile(null);    
     
     setInitDataFetched(true);
+    setLessonSrNo(_g_lessonSrNo);
     forceRender();
   }
 
@@ -208,10 +225,14 @@ console.log('notesPath ====',notesPath.notes, 'lc', _g_lessonCode, _g_chapterDir
     //const notesPath = `../../lessons/${_g_parts_id.toString()}/${_g_chapterDir}/notes/${compVar.lessonCode}.jsx`;
     const notesPath = `../../notes/${_g_parts_id.toString()}/${_g_chapterDir}/${_g_lessonCode}.jsx`;
 
+    NotesComponent = NOTES_MAP[_g_lessonCode] || null;
+
+/*    
     NotesComponent = lazy(() => {
       const importJsx = notes[notesPath]();
       return (importJsx);
     });
+*/
 
     // Save into Redux Store
     dispatch(setParamValues({
@@ -219,7 +240,8 @@ console.log('notesPath ====',notesPath.notes, 'lc', _g_lessonCode, _g_chapterDir
       lesson: _g_lesson,
       lessonSrNo: _g_lessonSrNo
     }));
-    
+
+    setLessonSrNo(_g_lessonSrNo);
     forceRender();
   }
 
@@ -324,7 +346,7 @@ console.log('notesPath ====',notesPath.notes, 'lc', _g_lessonCode, _g_chapterDir
     flexNotes = (compVar.displayTypes_id === 3) ? 1 : flexNotes;
 
     return (
-      <div className="lessons-video-outer-container" style={{height: screenHeight-HEADER_HEIGHT-BREADCRUMB_HEIGHT-BOTTOM_GAP}}>
+      <div key={lessonSrNo} className="lessons-video-outer-container" style={{height: screenHeight-HEADER_HEIGHT-BREADCRUMB_HEIGHT-BOTTOM_GAP}}>
 
         <div className="lessons-video-title-line">
           <div className="lessons-video-title" style={{width: animationWidth}}>
@@ -338,14 +360,14 @@ console.log('notesPath ====',notesPath.notes, 'lc', _g_lessonCode, _g_chapterDir
 
         <div className="lessons-video-content-container" style={{height: screenHeight-HEADER_HEIGHT-BREADCRUMB_HEIGHT-TITLE_HEIGHT-BOTTOM_GAP}}>
 
-          <div className="lessons-video-animation-container" style={{width: animationWidth}}>
-            <div key={compVar.lessons_id} className="lessons-video-animation-video-container" style={{height: screenHeight-HEADER_HEIGHT-BREADCRUMB_HEIGHT-TITLE_HEIGHT-BOTTOM_GAP-40, position: 'relative'}}>
+          <div key={lessonSrNo} className="lessons-video-animation-container" style={{width: animationWidth}}>
+            <div key={lessonSrNo} className="lessons-video-animation-video-container" style={{height: screenHeight-HEADER_HEIGHT-BREADCRUMB_HEIGHT-TITLE_HEIGHT-BOTTOM_GAP-40, position: 'relative'}}>
               {
                 <>
                   <MathJaxContext>
                     <FormulaDiv></FormulaDiv>
                   </MathJaxContext>
-                  <Canvas3D lessonPath={compVar.lessonPath} mode={compVar.displayTypes_id} key={compVar.lessonPath}></Canvas3D>
+                  <Canvas3D lessonPath={compVar.lessonPath} mode={compVar.displayTypes_id} key={compVar.lessonPath} srNo={lessonSrNo}></Canvas3D>
                 </>
               }
               {compVar.displayTypes_id === 22 &&
@@ -368,7 +390,7 @@ console.log('notesPath ====',notesPath.notes, 'lc', _g_lessonCode, _g_chapterDir
                 <div className="lessons-video-params-container"  style={{flex: flexParams}}>
                 </div>
               }
-              {
+              {1===2 &&
                 <div className="lessons-video-notes-container"  style={{flex: flexNotes, color: 'black', overflowY: 'auto', maxHeight: animationHeight-TITLE_HEIGHT, paddingLeft: 5, paddingRight: 5, fontFamily: 'Lato', border: '1px solid #595959'}}>
                   <MathJaxContext>
                     <Suspense>

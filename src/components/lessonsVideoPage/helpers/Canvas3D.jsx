@@ -1,15 +1,23 @@
-import React, { useEffect, lazy, Suspense, useRef } from 'react';
+import React, { useEffect, lazy, Suspense, useRef, useState } from 'react';
 import { Canvas, useThree } from '@react-three/fiber'
 import { PerspectiveCamera, OrthographicCamera, OrbitControls, Sky } from '@react-three/drei'
 import FallbackLoading from './FallbackLoading';
 import CameraSetup from './CameraSetup';
 import {clearCanvas} from '../../../lessons/common/Utilities';
+import Lesson1 from '../../../lessons/1/dummy/AM_002';
+import Lesson2 from '../../../lessons/1/dummy/AM_009';
+import Lesson3 from '../../../lessons/1/dummy/RO_029';
+import Lesson4 from '../../../lessons/1/dummy/CO_019';
+import Lesson5 from '../../../lessons/1/dummy/CO_022';
+import Lesson6 from '../../../lessons/1/dummy/MO_004';
 
 let compVar = {};
 const frontCameraPosition = [0, 0.5, 10];
 const topCameraPosition = [0,10,0];
 
 function Canvas3D (props) {
+
+  const [renderToggle, setRenderToggle] = useState(false);  
 
   const cameraRef = useRef();
   const canvasRef = useRef();
@@ -27,7 +35,7 @@ function Canvas3D (props) {
   //const LessonComponent = lazy(() => import(/* @vite-ignore */ '../' + props.lessonPath));
   //const LessonComponent = lazy(() => import(/* @vite-ignore */ lessons[`../${props.lessonPath}`]()));
 
-console.log('lessonPath',props.lessonPath);  
+console.log('lessonPath',props);  
   const lessonPath = `../${props.lessonPath}`;
 
   const LessonComponent = lazy(() => {
@@ -76,6 +84,18 @@ console.log('lessonPath',props.lessonPath);
 
   }, [compVar.errorMsg]);
 
+  useEffect(() => {
+
+    return () => {
+      if (canvasRef.current) {
+        const gl = canvasRef.current.gl;
+        if (gl) {
+          gl.dispose?.();
+        }
+      }
+    };
+  }, [props.lessonPath, props.srNo]);  
+
   //**********************************************************/
   const DummyGL = (props) => {
     /*=== Dummy component constructed this way since useThree can be used only inside <Canvas> ===*/
@@ -91,16 +111,26 @@ console.log('lessonPath',props.lessonPath);
 
   };
 
+  //**********************************************************/
+  const forceRender = () => {
+    // Force a render
+    setRenderToggle(renderToggle => {return !renderToggle});    
+  
+    // just a dummy line to get rid of the compiler message
+    compVar.renderToggle = renderToggle;
+  }
 
   //**********************************************************/
   const renderContent = () => {
 
+console.log('lesson===',lessonPath,props.mode); 
+
     return (
       <div style={{height: '100%', width: '100%', flexDirection: 'column'}}>
 
-        <Canvas ref={canvasRef} style={{width: '100%', height: '100%'}}>
+        <Canvas key={`${props.lessonPath}-${props.srNo}`}  ref={canvasRef} style={{width: '100%', height: '100%'}}>
 
-          <DummyGL canvasRef={canvasRef}></DummyGL>
+          <DummyGL key={`${props.lessonPath}-${props.srNo}`} canvasRef={canvasRef}></DummyGL>
 
           <OrbitControls ref={orbitControlRef} enableRotate={false} enableZoom={false} enablePan={false}/>
 
@@ -118,7 +148,25 @@ console.log('lessonPath',props.lessonPath);
           <pointLight ref={pointLight3Ref} intensity={20} position={[4,0,0]} />
 
           <Suspense fallback={<FallbackLoading/>}>
-            {props.mode === 1 &&
+            {props.mode === 1 && props.srNo === 1 &&
+              <Lesson1 key2={lessonPath} mode={props.mode} orbitControlRef={orbitControlRef} pointLight1Ref={pointLight1Ref} pointLight2Ref={pointLight2Ref} pointLight3Ref={pointLight3Ref}></Lesson1>
+            }
+            {props.mode === 1 && props.srNo === 2 &&
+              <Lesson2 key2={lessonPath} mode={props.mode} orbitControlRef={orbitControlRef} pointLight1Ref={pointLight1Ref} pointLight2Ref={pointLight2Ref} pointLight3Ref={pointLight3Ref}></Lesson2>
+            }
+            {props.mode === 1 && props.srNo === 3 &&
+              <Lesson3 key2={lessonPath} mode={props.mode} orbitControlRef={orbitControlRef} pointLight1Ref={pointLight1Ref} pointLight2Ref={pointLight2Ref} pointLight3Ref={pointLight3Ref}></Lesson3>
+            }
+            {props.mode === 1 && props.srNo === 4 &&
+              <Lesson4 key2={lessonPath} mode={props.mode} orbitControlRef={orbitControlRef} pointLight1Ref={pointLight1Ref} pointLight2Ref={pointLight2Ref} pointLight3Ref={pointLight3Ref}></Lesson4>
+            }
+            {props.mode === 1 && props.srNo === 5 &&
+              <Lesson5 key2={lessonPath} mode={props.mode} orbitControlRef={orbitControlRef} pointLight1Ref={pointLight1Ref} pointLight2Ref={pointLight2Ref} pointLight3Ref={pointLight3Ref}></Lesson5>
+            }
+            {props.mode === 1 && props.srNo === 6 &&
+              <Lesson6 key2={lessonPath} mode={props.mode} orbitControlRef={orbitControlRef} pointLight1Ref={pointLight1Ref} pointLight2Ref={pointLight2Ref} pointLight3Ref={pointLight3Ref}></Lesson6>
+            }
+            {props.mode === 11 &&
               <LessonComponent key2={lessonPath} mode={props.mode} orbitControlRef={orbitControlRef} pointLight1Ref={pointLight1Ref} pointLight2Ref={pointLight2Ref} pointLight3Ref={pointLight3Ref}></LessonComponent>
             }
             {props.mode === 3 &&
