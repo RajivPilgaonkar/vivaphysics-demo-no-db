@@ -1,0 +1,150 @@
+.lessons-video-outer-container {
+  width: 100%;
+  margin: 0px;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: rgba(242, 242, 242, 1);  
+}
+
+.lessons-video-title {
+  height: 30px;
+  width: 100%;
+  margin: 0;
+  padding: 0%;
+  display: flex;
+  padding-left: 5px;
+  flex-direction: column;
+  justify-content: center;
+  font-family: Lato;
+  /*background-color: rgb(216, 117, 117);*/
+}
+
+.lessons-video-content-container {
+  height: 500px;
+  width: 100%;
+  margin: 0;
+  padding: 0%;
+  padding-left: 2px;
+  display: flex;
+  flex-direction: row;  
+  background-color: rgba(242, 242, 242, 1);
+}
+
+.lessons-video-animation-container {
+  height: 100%;
+  padding: 0px;
+  background-color: rgba(242, 242, 242, 1);
+  /*border: 1px solid red;  */
+  /*max-width: 750px;*/
+}
+
+.lessons-video-extra-controls-container {
+  height: 100%; 
+  display: flex; 
+  flex-direction: column;
+}
+
+.lessons-video-params-notes-container {
+  flex: 1;
+  padding: 0px;
+  background-color: rgba(242, 242, 242, 1);
+  /*border: 1px solid blue;  */
+  display: flex;
+  flex-direction: row;
+}
+
+.lessons-video-params-notes-footer {
+  height: 40px; 
+  display: flex; 
+  justify-content: center; 
+  align-items: center;
+}
+
+.lessons-video-params-container {
+  height: 100%;
+}
+
+.lessons-video-notes-container {
+  height: 100%;
+}
+
+.lessons-video-animation-canvas-container {
+  margin: 0px;
+  padding: 0px;
+  width: 100%;
+  height: 400px;
+  border: 1px solid rgba(205, 205, 205, 0.5);
+  background-color: rgba(242, 242, 242, 1);
+}
+
+.lessons-video-animation-buttons {
+  margin: 0px;
+  padding: 0px;
+  width: 100%;
+  height: 40px;
+  border: 1px solid rgba(205, 205, 205, 0.7);
+  /*background-color: rgba(230, 245, 255, 0.7);*/
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  z-index: 15;
+}
+
+.lessons-video-animation-prev-next-buttons-container {
+  height: 40px; 
+  display: flex; 
+  justify-content: center; 
+  align-items: center;
+  background-color: rgb(46, 69, 83);
+  color: rgb(255,255,255);     
+  margin: 0px;
+  flex-direction: row;
+  border-radius: 5px;
+}
+
+.lessons-video-animation-prev-next-buttons {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.lessons-video-animation-prev-next-nav-buttons {
+  background-color: rgba(46,69,83,1);
+  color: #FFFFFF;
+  border-color: rgba(46,69,83,1);
+  font-size: 16px;
+}
+
+.lessons-video-animation-video-container {
+  height: 460px;
+  width: 100%;
+  margin: 0px;
+  border-radius: 5px;
+  overflow: hidden;
+  /*border: 1px solid red;*/
+}
+
+.lessons-video-animation-iframe {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  border: none;
+}
+
+.lessons-video-animation-prev-next-buttons .ant-btn:hover {
+  background: rgba(46,69,83,1);
+  color: #FFFFFF;
+  font-weight: 600;
+  border: rgba(46,69,83,1);
+}
+
+.lessons-video-animation-prev-next-buttons .ant-btn:focus {
+  background: rgba(46,69,83,1);
+  color: #FFFFFF;
+  border: rgba(46,69,83,1);
+}

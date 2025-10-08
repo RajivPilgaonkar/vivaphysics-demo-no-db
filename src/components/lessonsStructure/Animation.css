@@ -1,0 +1,13 @@
+.anim-outer-container {
+  height: 400px;
+  width: 100%;
+  /*min-width: 500px;*/
+  color: #FFFFFF;
+  /*background-color: skyblue;*/
+  background-color: black;
+  display: flex;
+  flex-direction: row;
+  margin: 0px;
+  padding: 0px;
+}
+

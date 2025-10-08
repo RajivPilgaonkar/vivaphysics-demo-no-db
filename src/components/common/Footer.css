@@ -1,0 +1,42 @@
+.footer-outer-container {
+  height: 180px;
+  width: 100%;
+  color: #FFFFFF;
+  background-color: #2E4553;
+  display: flex;
+  flex-direction: column;
+  margin: 0px;
+  padding: 0px;
+}
+
+.footer-element-container {
+  height: 100%;
+  margin: 0px;
+  padding: 0px;
+}
+
+.footer-element-line {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+}
+
+.footer-element-icon {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  color: #1CBEC1;
+}
+
+.footer-element-text {
+  display: flex;
+  flex: 11;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+/*=== Otherwise the anchor tags Privacy Policy & About Us will turn blue ===*/
+.footer-element-text > a {
+  color: #FFFFFF;
+}
